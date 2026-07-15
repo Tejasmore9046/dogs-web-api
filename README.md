@@ -1,60 +1,69 @@
 # Dogs Web API
 
-A RESTful API for managing dog breeds and sub-breeds.
+A RESTful Dogs Web API built using Spring Boot and PostgreSQL.
 
-The application imports the supplied dog breed dataset from `dogs.json` and provides a public HTTP interface for creating, reading, updating, and deleting dog breed data.
+The API imports initial dog breed and sub-breed data from `dogs.json` and provides CRUD operations with persistent PostgreSQL storage.
+
+## Technologies Used
+
+- Java 21
+- Spring Boot 3
+- Spring Data JPA
+- PostgreSQL
+- Maven
+- Docker
+- Swagger / OpenAPI
+- JUnit 5
+- Mockito
+- Render
 
 ## Features
 
+- Import dog breed data from `dogs.json`
 - Retrieve all dog breeds
 - Retrieve a dog breed by ID
 - Create a new dog breed
 - Update an existing dog breed
 - Delete a dog breed
-- Manage sub-breeds
+- Store data persistently in PostgreSQL
 - Request validation
-- Duplicate breed detection
 - Global exception handling
-- PostgreSQL data persistence
-- Automatic import of dog breed data from `dogs.json`
-- OpenAPI and Swagger UI documentation
+- Duplicate breed handling
+- Swagger API documentation
 - Unit and controller tests
 - Docker support
 
-## Tech Stack
+## API Endpoints
 
-- Java 21
-- Spring Boot
-- Spring Web
-- Spring Data JPA
-- Hibernate
-- PostgreSQL
-- Spring Validation
-- Springdoc OpenAPI
-- JUnit 5
-- Mockito
-- MockMvc
-- Maven
-- Docker
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/dogs` | Get all dogs |
+| GET | `/api/dogs/{id}` | Get dog by ID |
+| POST | `/api/dogs` | Create a dog |
+| PUT | `/api/dogs/{id}` | Update a dog |
+| DELETE | `/api/dogs/{id}` | Delete a dog |
 
-## Project Structure
+## Live Application
 
-```text
-src
-├── main
-│   ├── java/com/tejas/dogsapi
-│   │   ├── config
-│   │   ├── controller
-│   │   ├── dto
-│   │   ├── entity
-│   │   ├── exception
-│   │   ├── mapper
-│   │   ├── repository
-│   │   └── service
-│   └── resources
-│       ├── application.properties
-│       └── dogs.json
-└── test
-    └── java/com/tejas/dogsapi
-        ├── controller
-        └── service
+Base URL:
+
+`https://dogs-web-api-0s1k.onrender.com`
+
+## Swagger API Documentation
+
+`https://dogs-web-api-0s1k.onrender.com/swagger-ui.html`
+
+## Example Request
+
+### Create Dog
+
+POST `/api/dogs`
+
+```json
+{
+  "breed": "german shepherd",
+  "subBreeds": [
+    "working",
+    "show"
+  ]
+}
